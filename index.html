@@ -1,658 +1,578 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coton Candy - Locação de Parques</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coton Candy - Locações e Comidas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    body {
-      background: linear-gradient(145deg, #ffe0f0 0%, #d4f0ff 100%);
-      min-height: 100vh;
-      padding: 30px 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+        body {
+            background: linear-gradient(145deg, #ffe0f0 0%, #d4ecff 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-    .container {
-      max-width: 1000px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-radius: 40px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 2px #ffb3d9 inset, 0 0 0 4px #a3d8ff inset;
-      padding: 40px 35px;
-      transition: all 0.2s;
-    }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(6px);
+            border-radius: 40px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
 
-    h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      color: #b34180;
-      text-shadow: 3px 3px 0 #b3d9ff;
-      letter-spacing: 1px;
-      text-align: center;
-      margin-bottom: 10px;
-    }
+        /* Decoração com imagens de algodão doce e pipoca */
+        .container::before {
+            content: "🍭🍿🍭🍿🍭🍿";
+            font-size: 4rem;
+            position: absolute;
+            top: -10px;
+            left: -20px;
+            opacity: 0.15;
+            transform: rotate(-10deg);
+            pointer-events: none;
+            white-space: nowrap;
+        }
 
-    .subtitulo {
-      text-align: center;
-      font-size: 1.2rem;
-      font-weight: 500;
-      color: #3d7ea6;
-      margin-bottom: 30px;
-      background: rgba(255, 255, 255, 0.5);
-      display: inline-block;
-      padding: 6px 25px;
-      border-radius: 40px;
-      margin-left: auto;
-      margin-right: auto;
-      display: table;
-      backdrop-filter: blur(4px);
-      border: 1px solid #ffb3d9;
-    }
+        .container::after {
+            content: "🍿🍭🍿🍭🍿🍭";
+            font-size: 4rem;
+            position: absolute;
+            bottom: -10px;
+            right: -20px;
+            opacity: 0.15;
+            transform: rotate(10deg);
+            pointer-events: none;
+            white-space: nowrap;
+        }
 
-    .fornecedor {
-      text-align: right;
-      font-weight: 600;
-      color: #b34180;
-      margin-bottom: 25px;
-      font-size: 1.1rem;
-      background: rgba(255, 215, 235, 0.5);
-      padding: 6px 18px;
-      border-radius: 30px;
-      display: inline-block;
-      float: right;
-      border: 1px solid #7fb9e6;
-    }
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: #c44a7a;
+            text-shadow: 3px 3px 0 #f9b5d0;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
 
-    .secao {
-      background: rgba(255, 255, 255, 0.5);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border-radius: 28px;
-      padding: 25px 25px 20px;
-      margin-bottom: 30px;
-      border: 1px solid #ffb3d9;
-      box-shadow: 0 8px 16px rgba(179, 65, 128, 0.08);
-    }
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #4a7a9c;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
 
-    .secao h2 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: #2a6b96;
-      border-bottom: 3px dashed #ffb3d9;
-      padding-bottom: 8px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+        .section {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 12px rgba(196, 74, 122, 0.08);
+        }
 
-    .secao h2 span {
-      background: #ffb3d9;
-      color: #fff;
-      border-radius: 40px;
-      padding: 0 14px;
-      font-size: 1.2rem;
-      line-height: 1.8;
-    }
+        .section h2 {
+            font-size: 1.6rem;
+            color: #4a7a9c;
+            border-bottom: 3px dashed #f9b5d0;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-    .item-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 18px 20px;
-    }
+        .section h2 span {
+            font-size: 2rem;
+        }
 
-    .item {
-      display: flex;
-      flex-direction: column;
-      background: rgba(255, 255, 255, 0.6);
-      padding: 12px 14px 14px;
-      border-radius: 20px;
-      border: 1px solid #b3d9ff;
-      transition: 0.1s ease;
-    }
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px 20px;
+        }
 
-    .item:hover {
-      background: rgba(255, 255, 255, 0.85);
-      border-color: #ff8ec4;
-      box-shadow: 0 4px 8px rgba(179, 65, 128, 0.1);
-    }
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 6px 12px 6px 8px;
+            border-radius: 40px;
+            border: 1px solid #fff;
+        }
 
-    .item-label {
-      font-weight: 600;
-      color: #2a4d6e;
-      font-size: 0.95rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
+        .item label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2d4a5e;
+            flex: 1;
+        }
 
-    .preco {
-      color: #b34180;
-      font-weight: 700;
-      background: #ffe0f0;
-      padding: 0 10px;
-      border-radius: 30px;
-      font-size: 0.85rem;
-    }
+        .item input[type="checkbox"],
+        .item input[type="radio"] {
+            accent-color: #c44a7a;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
 
-    .item input[type="number"] {
-      width: 70px;
-      padding: 6px 4px;
-      border-radius: 30px;
-      border: 2px solid #b3d9ff;
-      background: white;
-      font-weight: 600;
-      text-align: center;
-      font-size: 1rem;
-      transition: 0.15s;
-      margin-top: 4px;
-      align-self: flex-end;
-    }
+        .item .price {
+            font-weight: 700;
+            color: #c44a7a;
+            background: white;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
 
-    .item input[type="number"]:focus {
-      border-color: #ff8ec4;
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(255, 142, 196, 0.3);
-    }
+        .item input[type="number"] {
+            width: 60px;
+            padding: 4px 6px;
+            border-radius: 20px;
+            border: 1px solid #c44a7a;
+            background: white;
+            text-align: center;
+            font-weight: 600;
+            color: #2d4a5e;
+        }
 
-    .item input[type="number"]::-webkit-inner-spin-button {
-      opacity: 0.6;
-    }
+        .item .min-qty {
+            font-size: 0.75rem;
+            color: #c44a7a;
+            font-weight: 600;
+            background: #ffe0f0;
+            padding: 0 8px;
+            border-radius: 12px;
+        }
 
-    .aviso-min {
-      font-size: 0.7rem;
-      color: #b34180;
-      font-weight: 600;
-      background: #ffd9e9;
-      padding: 2px 12px;
-      border-radius: 30px;
-      display: inline-block;
-      margin-top: 4px;
-      align-self: flex-start;
-    }
+        .inline-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            align-items: center;
+        }
 
-    .dados-cliente {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px 25px;
-    }
+        .inline-group .field {
+            flex: 1 1 180px;
+        }
 
-    .campo {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+        .field label {
+            display: block;
+            font-weight: 600;
+            color: #4a7a9c;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
 
-    .campo label {
-      font-weight: 600;
-      color: #2a6b96;
-      font-size: 0.9rem;
-      letter-spacing: 0.3px;
-    }
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 30px;
+            border: 2px solid #f9b5d0;
+            background: white;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
 
-    .campo input, .campo select {
-      padding: 10px 14px;
-      border-radius: 30px;
-      border: 2px solid #b3d9ff;
-      background: white;
-      font-size: 1rem;
-      transition: 0.15s;
-    }
+        .field input:focus,
+        .field select:focus {
+            outline: none;
+            border-color: #c44a7a;
+            box-shadow: 0 0 0 3px rgba(196, 74, 122, 0.2);
+        }
 
-    .campo input:focus, .campo select:focus {
-      border-color: #ff8ec4;
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(255, 142, 196, 0.25);
-    }
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 30px;
+            padding: 5px 0;
+        }
 
-    .campo-full {
-      grid-column: 1 / -1;
-    }
+        .payment-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #2d4a5e;
+            cursor: pointer;
+        }
 
-    .entrega-opcao {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      background: rgba(255, 215, 235, 0.3);
-      padding: 12px 20px;
-      border-radius: 40px;
-      border: 1px solid #ffb3d9;
-      margin-top: 8px;
-    }
+        .payment-options input[type="radio"] {
+            accent-color: #c44a7a;
+            width: 20px;
+            height: 20px;
+        }
 
-    .entrega-opcao label {
-      font-weight: 600;
-      color: #2a6b96;
-    }
+        .obs {
+            background: #fff6f9;
+            padding: 15px 20px;
+            border-radius: 20px;
+            border-left: 6px solid #c44a7a;
+            margin: 15px 0 5px;
+            font-size: 0.95rem;
+            color: #4a3a4a;
+        }
 
-    .entrega-opcao input[type="radio"] {
-      accent-color: #b34180;
-      width: 18px;
-      height: 18px;
-      margin-right: 4px;
-    }
+        .obs strong {
+            color: #c44a7a;
+        }
 
-    .taxa-info {
-      font-weight: 500;
-      color: #b34180;
-      background: #ffe0f0;
-      padding: 2px 16px;
-      border-radius: 30px;
-      font-size: 0.9rem;
-    }
+        .btn-finalizar {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, #c44a7a, #f28ab0);
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 16px rgba(196, 74, 122, 0.3);
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
 
-    .pagamento {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px 35px;
-      align-items: center;
-      padding: 10px 0;
-    }
+        .btn-finalizar:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px rgba(196, 74, 122, 0.4);
+        }
 
-    .pagamento label {
-      font-weight: 600;
-      color: #2a6b96;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+        .btn-finalizar:active {
+            transform: scale(0.98);
+        }
 
-    .pagamento input[type="radio"] {
-      accent-color: #b34180;
-      width: 18px;
-      height: 18px;
-    }
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #4a7a9c;
+            font-size: 0.9rem;
+            border-top: 1px solid #f9b5d0;
+            padding-top: 18px;
+        }
 
-    .total-final {
-      background: linear-gradient(135deg, #ffd9e9, #b3d9ff);
-      padding: 18px 25px;
-      border-radius: 60px;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #2a4d6e;
-      text-align: center;
-      margin: 20px 0 25px;
-      border: 2px solid #ff8ec4;
-      box-shadow: 0 4px 0 #b34180;
-    }
+        .footer strong {
+            color: #c44a7a;
+        }
 
-    .btn-finalizar {
-      background: #b34180;
-      border: none;
-      color: white;
-      font-size: 1.7rem;
-      font-weight: 800;
-      padding: 16px 35px;
-      border-radius: 60px;
-      cursor: pointer;
-      width: 100%;
-      transition: 0.15s;
-      letter-spacing: 1px;
-      box-shadow: 0 8px 0 #6e2650;
-      border: 2px solid #ffb3d9;
-    }
-
-    .btn-finalizar:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 0 #6e2650;
-      background: #cc4d94;
-    }
-
-    .btn-finalizar:active {
-      transform: translateY(6px);
-      box-shadow: 0 2px 0 #6e2650;
-    }
-
-    .whatsapp-link {
-      display: block;
-      text-align: center;
-      margin-top: 15px;
-      font-size: 0.9rem;
-      color: #3d7ea6;
-    }
-
-    .whatsapp-link a {
-      color: #25D366;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .whatsapp-link a:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 700px) {
-      .container { padding: 20px 15px; }
-      .dados-cliente { grid-template-columns: 1fr; }
-      .item-grid { grid-template-columns: 1fr 1fr; }
-      h1 { font-size: 2.2rem; }
-      .total-final { font-size: 1.2rem; }
-    }
-
-    @media (max-width: 450px) {
-      .item-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Scroll personalizado */
-    ::-webkit-scrollbar {
-      width: 10px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #ffd9e9;
-      border-radius: 20px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #b34180;
-      border-radius: 20px;
-    }
-  </style>
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .section h2 {
+                font-size: 1.3rem;
+            }
+            .item-grid {
+                grid-template-columns: 1fr;
+            }
+            .item {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
+
+<div class="container">
     <h1>🍭 Coton Candy</h1>
-    <div class="subtitulo">✨ Locação de Parques &amp; Guloseimas ✨</div>
-    <div class="fornecedor">👩‍🍳 Fornecedor: Katarina Rayssa</div>
+    <div class="subtitle">📍 Locação de parques • Comidas • Encomendas</div>
 
-    <!-- PARQUES -->
-    <div class="secao">
-      <h2>🎡 Parques <span>divirta-se</span></h2>
-      <div class="item-grid" id="parques">
-        <div class="item">
-          <div class="item-label">Pula Pula <span class="preco">R$ 100,00</span></div>
-          <input type="number" id="pula_pula" min="0" value="0" step="1" data-preco="100">
+    <form id="formPedido">
+
+        <!-- PARQUES -->
+        <div class="section">
+            <h2><span>🏰</span> Parques</h2>
+            <div class="item-grid">
+                <div class="item">
+                    <label><input type="checkbox" name="parque" value="Pula Pula" data-preco="100"> Pula Pula</label>
+                    <span class="price">R$ 100,00</span>
+                </div>
+                <div class="item">
+                    <label><input type="checkbox" name="parque" value="Casinha de Bolinhas" data-preco="100"> Casinha de Bolinhas</label>
+                    <span class="price">R$ 100,00</span>
+                </div>
+                <div class="item">
+                    <label><input type="checkbox" name="parque" value="Tobogã Médio" data-preco="400"> Tobogã Médio</label>
+                    <span class="price">R$ 400,00</span>
+                </div>
+                <div class="item">
+                    <label><input type="checkbox" name="parque" value="Tobogã Mini" data-preco="250"> Tobogã Mini</label>
+                    <span class="price">R$ 250,00</span>
+                </div>
+                <div class="item">
+                    <label><input type="checkbox" name="parque" value="Futebol de Sabão" data-preco="400"> Futebol de Sabão</label>
+                    <span class="price">R$ 400,00</span>
+                </div>
+            </div>
+            <div style="margin-top: 12px; font-size:0.9rem; color:#4a7a9c;">
+                ⏱️ Duração padrão: <strong>3 horas</strong> para todos os parques.
+            </div>
         </div>
-        <div class="item">
-          <div class="item-label">Piscina de Bolinhas <span class="preco">R$ 100,00</span></div>
-          <input type="number" id="piscina_bolinhas" min="0" value="0" step="1" data-preco="100">
+
+        <!-- COMIDAS (fixas) -->
+        <div class="section">
+            <h2><span>🍿</span> Comidas</h2>
+            <div class="item-grid">
+                <div class="item">
+                    <label><input type="checkbox" name="comida" value="Algodão Doce" data-preco="100"> Algodão Doce</label>
+                    <span class="price">R$ 100,00</span>
+                </div>
+                <div class="item">
+                    <label><input type="checkbox" name="comida" value="Pipoca" data-preco="100"> Pipoca</label>
+                    <span class="price">R$ 100,00</span>
+                </div>
+                <div class="item">
+                    <label><input type="checkbox" name="comida" value="Sorvete na Chapa" data-preco="250"> Sorvete na Chapa</label>
+                    <span class="price">R$ 250,00</span>
+                </div>
+            </div>
         </div>
-        <div class="item">
-          <div class="item-label">Tobogã Mini <span class="preco">R$ 250,00</span></div>
-          <input type="number" id="tobogan_mini" min="0" value="0" step="1" data-preco="250">
+
+        <!-- ENCOMENDAS (com quantidade) -->
+        <div class="section">
+            <h2><span>🧁</span> Encomendas <span style="font-size:0.8rem; color:#c44a7a;">(mínimo 10 unidades)</span></h2>
+            <div class="item-grid">
+                <div class="item">
+                    <label><input type="checkbox" name="encomenda" value="Algodão Doce no Copo" data-preco="3"> Algodão Doce no Copo</label>
+                    <input type="number" name="qtd_copo" min="0" value="0" step="1" class="qty">
+                    <span class="price">R$ 3,00/un</span>
+                    <span class="min-qty">min 10</span>
+                </div>
+                <div class="item">
+                    <label><input type="checkbox" name="encomenda" value="Algodão Doce com Fini" data-preco="7"> Algodão Doce com Fini</label>
+                    <input type="number" name="qtd_fini" min="0" value="0" step="1" class="qty">
+                    <span class="price">R$ 7,00/un</span>
+                    <span class="min-qty">min 10</span>
+                </div>
+                <div class="item">
+                    <label><input type="checkbox" name="encomenda" value="Algodão Doce no Saquinho" data-preco="2.5"> Algodão Doce no Saquinho</label>
+                    <input type="number" name="qtd_saquinho" min="0" value="0" step="1" class="qty">
+                    <span class="price">R$ 2,50/un</span>
+                    <span class="min-qty">min 10</span>
+                </div>
+                <div class="item">
+                    <label><input type="checkbox" name="encomenda" value="Pipoca Doce" data-preco="3"> Pipoca Doce</label>
+                    <input type="number" name="qtd_pipoca_doce" min="0" value="0" step="1" class="qty">
+                    <span class="price">R$ 3,00/un</span>
+                    <span class="min-qty">min 10</span>
+                </div>
+            </div>
+            <div class="obs" style="margin-top:10px;">
+                ⚠️ <strong>ATENÇÃO:</strong> Todas as encomendas só podem ser vendidas a partir de <strong>10 unidades</strong>.
+            </div>
         </div>
-        <div class="item">
-          <div class="item-label">Tobogã Médio <span class="preco">R$ 400,00</span></div>
-          <input type="number" id="tobogan_medio" min="0" value="0" step="1" data-preco="400">
+
+        <!-- DADOS DO CLIENTE -->
+        <div class="section">
+            <h2><span>📋</span> Dados do Cliente</h2>
+            <div class="inline-group">
+                <div class="field">
+                    <label>Nome completo</label>
+                    <input type="text" name="nome" required placeholder="Ex: Maria Silva">
+                </div>
+                <div class="field">
+                    <label>Telefone para contato</label>
+                    <input type="tel" name="telefone" required placeholder="(81) 99999-9999">
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="field">
+                    <label>Bairro</label>
+                    <input type="text" name="bairro" placeholder="Bairro">
+                </div>
+                <div class="field">
+                    <label>Rua / Avenida</label>
+                    <input type="text" name="rua" placeholder="Rua, número">
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="field">
+                    <label>CEP</label>
+                    <input type="text" name="cep" placeholder="00000-000">
+                </div>
+                <div class="field">
+                    <label>Cidade</label>
+                    <input type="text" name="cidade" placeholder="Cidade - UF">
+                </div>
+            </div>
         </div>
-        <div class="item">
-          <div class="item-label">Futebol de Sabão <span class="preco">R$ 400,00</span></div>
-          <input type="number" id="futebol_sabao" min="0" value="0" step="1" data-preco="400">
+
+        <!-- FORMAS DE PAGAMENTO -->
+        <div class="section">
+            <h2><span>💳</span> Forma de Pagamento</h2>
+            <div class="payment-options">
+                <label><input type="radio" name="pagamento" value="PIX" checked> PIX</label>
+                <label><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+                <label><input type="radio" name="pagamento" value="Cartão (Crédito/Débito)"> Cartão (Crédito/Débito)</label>
+            </div>
         </div>
-      </div>
+
+        <!-- OBSERVAÇÃO TAXA -->
+        <div class="section" style="background: #fff0f5;">
+            <h2><span>🚚</span> Entrega</h2>
+            <div class="obs" style="border-left-color: #4a7a9c;">
+                <strong>📌 Taxa de entrega:</strong> Apenas para <strong>outras cidades ou sítios</strong>. O valor será calculado pelo fornecedor de acordo com o local informado.
+            </div>
+            <div style="margin-top:10px;">
+                <label style="display:flex; align-items:center; gap:10px; font-weight:600; color:#4a7a9c;">
+                    <input type="checkbox" name="entrega_fora" value="sim"> 
+                    Minha entrega é em outra cidade ou sítio (taxa adicional)
+                </label>
+            </div>
+        </div>
+
+        <!-- BOTÃO FINALIZAR -->
+        <button type="button" class="btn-finalizar" id="btnFinalizar">🍭 Finalizar Compra</button>
+    </form>
+
+    <div class="footer">
+        <strong>Fornecedor:</strong> Katarina Rayssa & Wellington Luiz &nbsp;|&nbsp; 
+        📞 <strong>+55 81 97305-3907</strong>
     </div>
+</div>
 
-    <!-- GULOSEIMAS -->
-    <div class="secao">
-      <h2>🍬 Guloseimas <span>doces</span></h2>
-      <div class="item-grid" id="guloseimas">
-        <div class="item">
-          <div class="item-label">Algodão Doce <span class="preco">R$ 100,00</span></div>
-          <input type="number" id="algodao_doce" min="0" value="0" step="1" data-preco="100">
-        </div>
-        <div class="item">
-          <div class="item-label">Pipoca <span class="preco">R$ 100,00</span></div>
-          <input type="number" id="pipoca" min="0" value="0" step="1" data-preco="100">
-        </div>
-        <div class="item">
-          <div class="item-label">Sorvete na Chapa <span class="preco">R$ 250,00</span></div>
-          <input type="number" id="sorvete_chapa" min="0" value="0" step="1" data-preco="200">
-        </div>
-      </div>
-    </div>
+<script>
+    document.getElementById('btnFinalizar').addEventListener('click', function() {
+        // Coletar dados do formulário
+        const form = document.getElementById('formPedido');
 
-    <!-- ENTREGAS (mínimo 10 unidades) -->
-    <div class="secao">
-      <h2>📦 Entregas <span>mín. 10 unid.</span></h2>
-      <div class="item-grid" id="entregas">
-        <div class="item">
-          <div class="item-label">Algodão Doce no Copo <span class="preco">R$ 3,00/un</span></div>
-          <input type="number" id="algodao_copo" min="0" value="0" step="1" data-preco="3" data-minimo="10">
-          <span class="aviso-min">mín 10</span>
-        </div>
-        <div class="item">
-          <div class="item-label">Pipoca no Copo <span class="preco">R$ 3,00/un</span></div>
-          <input type="number" id="pipoca_copo" min="0" value="0" step="1" data-preco="3" data-minimo="10">
-          <span class="aviso-min">mín 10</span>
-        </div>
-        <div class="item">
-          <div class="item-label">Algodão Doce com Fini <span class="preco">R$ 7,00/un</span></div>
-          <input type="number" id="algodao_fini" min="0" value="0" step="1" data-preco="7" data-minimo="10">
-          <span class="aviso-min">mín 10</span>
-        </div>
-        <div class="item">
-          <div class="item-label">Algodão Doce no Saquinho <span class="preco">R$ 2,50/un</span></div>
-          <input type="number" id="algodao_saquinho" min="0" value="0" step="1" data-preco="2.5" data-minimo="10">
-          <span class="aviso-min">mín 10</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- DADOS DO CLIENTE -->
-    <div class="secao">
-      <h2>🧾 Dados do Cliente</h2>
-      <div class="dados-cliente">
-        <div class="campo">
-          <label for="nome">Nome completo *</label>
-          <input type="text" id="nome" placeholder="Seu nome" required>
-        </div>
-        <div class="campo">
-          <label for="bairro">Bairro *</label>
-          <input type="text" id="bairro" placeholder="Bairro" required>
-        </div>
-        <div class="campo">
-          <label for="cep">CEP *</label>
-          <input type="text" id="cep" placeholder="00000-000" required>
-        </div>
-        <div class="campo">
-          <label for="rua">Rua *</label>
-          <input type="text" id="rua" placeholder="Rua" required>
-        </div>
-        <div class="campo">
-          <label for="numero">Número *</label>
-          <input type="text" id="numero" placeholder="Nº" required>
-        </div>
-        <div class="campo">
-          <label for="complemento">Complemento</label>
-          <input type="text" id="complemento" placeholder="Apto, bloco, etc.">
-        </div>
-      </div>
-    </div>
-
-    <!-- ENTREGA EM OUTRA CIDADE/SÍTIO -->
-    <div class="secao">
-      <h2>🚚 Taxa de Entrega</h2>
-      <div class="entrega-opcao">
-        <label>Entrega em outra cidade / sítio?</label>
-        <label><input type="radio" name="entrega_extra" value="sim" id="entrega_sim"> Sim (+ R$ 50,00)</label>
-        <label><input type="radio" name="entrega_extra" value="nao" id="entrega_nao" checked> Não</label>
-        <span class="taxa-info">* Apenas para outras cidades ou sítios</span>
-      </div>
-    </div>
-
-    <!-- FORMA DE PAGAMENTO -->
-    <div class="secao">
-      <h2>💳 Forma de Pagamento</h2>
-      <div class="pagamento">
-        <label><input type="radio" name="pagamento" value="Pix" checked> Pix</label>
-        <label><input type="radio" name="pagamento" value="Cartão (débito)"> Cartão Débito</label>
-        <label><input type="radio" name="pagamento" value="Cartão (crédito)"> Cartão Crédito</label>
-        <label><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
-      </div>
-    </div>
-
-    <!-- TOTAL E FINALIZAR -->
-    <div class="total-final" id="totalDisplay">Total: R$ 0,00</div>
-    <button class="btn-finalizar" id="finalizarBtn">🎉 Finalizar Compra</button>
-    <div class="whatsapp-link">
-      📱 Após finalizar, você será redirecionado ao WhatsApp da <strong>Katarina Rayssa</strong>.
-    </div>
-  </div>
-
-  <script>
-    (function() {
-      // Mapeamento de todos os inputs com data-preco
-      const inputs = document.querySelectorAll('input[type="number"][data-preco]');
-      const totalDisplay = document.getElementById('totalDisplay');
-      const finalizarBtn = document.getElementById('finalizarBtn');
-
-      // Função para calcular total
-      function calcularTotal() {
-        let total = 0;
-        inputs.forEach(input => {
-          const qtd = parseInt(input.value) || 0;
-          const preco = parseFloat(input.dataset.preco);
-          total += qtd * preco;
+        // --- PARQUES ---
+        const parques = [];
+        document.querySelectorAll('input[name="parque"]:checked').forEach(cb => {
+            const preco = cb.getAttribute('data-preco');
+            parques.push(`${cb.value} (R$ ${parseFloat(preco).toFixed(2)})`);
         });
 
-        // Taxa de entrega extra
-        const entregaSim = document.getElementById('entrega_sim');
-        if (entregaSim.checked) {
-          total += 50;
-        }
-
-        totalDisplay.textContent = `Total: R$ ${total.toFixed(2).replace('.', ',')}`;
-        return total;
-      }
-
-      // Atualiza total ao mudar qualquer input ou radio
-      inputs.forEach(input => {
-        input.addEventListener('input', calcularTotal);
-      });
-      document.querySelectorAll('input[name="entrega_extra"]').forEach(radio => {
-        radio.addEventListener('change', calcularTotal);
-      });
-
-      // Validação de mínimo para entregas (>=10)
-      function validarEntregas() {
-        const entregaInputs = document.querySelectorAll('#entregas input[type="number"]');
-        let valido = true;
-        entregaInputs.forEach(input => {
-          const qtd = parseInt(input.value) || 0;
-          const minimo = parseInt(input.dataset.minimo) || 0;
-          if (qtd > 0 && qtd < minimo) {
-            valido = false;
-            input.style.borderColor = '#ff0000';
-            input.style.backgroundColor = '#ffe0e0';
-          } else {
-            input.style.borderColor = '#b3d9ff';
-            input.style.backgroundColor = 'white';
-          }
-        });
-        return valido;
-      }
-
-      // Função para construir a mensagem e enviar para WhatsApp
-      function finalizarCompra() {
-        // Validar campos obrigatórios do cliente
-        const nome = document.getElementById('nome').value.trim();
-        const bairro = document.getElementById('bairro').value.trim();
-        const cep = document.getElementById('cep').value.trim();
-        const rua = document.getElementById('rua').value.trim();
-        const numero = document.getElementById('numero').value.trim();
-        if (!nome || !bairro || !cep || !rua || !numero) {
-          alert('Por favor, preencha todos os dados do cliente (Nome, Bairro, CEP, Rua e Número).');
-          return;
-        }
-
-        // Validar entregas (mínimo 10)
-        if (!validarEntregas()) {
-          alert('Atenção: os itens de ENTREGA só podem ser comprados a partir de 10 unidades. Corrija as quantidades.');
-          return;
-        }
-
-        // Coletar itens selecionados (quantidade > 0)
-        let itensPedido = [];
-        inputs.forEach(input => {
-          const qtd = parseInt(input.value) || 0;
-          if (qtd > 0) {
-            const label = input.closest('.item').querySelector('.item-label')?.textContent?.trim() || input.id;
-            const preco = parseFloat(input.dataset.preco);
-            const totalItem = qtd * preco;
-            itensPedido.push(`${label}: ${qtd} x R$ ${preco.toFixed(2).replace('.', ',')} = R$ ${totalItem.toFixed(2).replace('.', ',')}`);
-          }
+        // --- COMIDAS ---
+        const comidas = [];
+        document.querySelectorAll('input[name="comida"]:checked').forEach(cb => {
+            const preco = cb.getAttribute('data-preco');
+            comidas.push(`${cb.value} (R$ ${parseFloat(preco).toFixed(2)})`);
         });
 
-        if (itensPedido.length === 0) {
-          alert('Nenhum item selecionado. Adicione pelo menos um produto.');
-          return;
-        }
-
-        // Dados do cliente
-        const complemento = document.getElementById('complemento').value.trim();
-        const pagamento = document.querySelector('input[name="pagamento"]:checked')?.value || 'Não informado';
-
-        // Taxa de entrega
-        const entregaSim = document.getElementById('entrega_sim');
-        let taxaEntrega = 0;
-        let taxaTexto = 'Não';
-        if (entregaSim.checked) {
-          taxaEntrega = 50;
-          taxaTexto = 'Sim (+ R$ 50,00)';
-        }
-
-        const total = calcularTotal();
-
-        // Construir mensagem
-        let mensagem = '🍭 *PEDIDO COTON CANDY* 🍭\n\n';
-        mensagem += '📋 *ITENS:*\n';
-        itensPedido.forEach(item => {
-          mensagem += `• ${item}\n`;
+        // --- ENCOMENDAS ---
+        const encomendas = [];
+        const qtyInputs = document.querySelectorAll('.qty');
+        let totalEncomendas = 0;
+        const encomendaCheckboxes = document.querySelectorAll('input[name="encomenda"]');
+        encomendaCheckboxes.forEach((cb, index) => {
+            const qty = parseInt(qtyInputs[index].value) || 0;
+            if (qty > 0) {
+                const precoUnit = parseFloat(cb.getAttribute('data-preco'));
+                const totalItem = qty * precoUnit;
+                encomendas.push(`${cb.value} x${qty} = R$ ${totalItem.toFixed(2)} (R$ ${precoUnit.toFixed(2)}/un)`);
+                totalEncomendas += totalItem;
+            }
         });
-        mensagem += `\n💰 *Total: R$ ${total.toFixed(2).replace('.', ',')}*`;
-        mensagem += `\n🚚 *Taxa entrega (outra cidade/sítio):* ${taxaTexto}`;
-        mensagem += `\n💳 *Pagamento:* ${pagamento}`;
-        mensagem += `\n\n👤 *DADOS DO CLIENTE:*`;
-        mensagem += `\nNome: ${nome}`;
-        mensagem += `\nBairro: ${bairro}`;
-        mensagem += `\nCEP: ${cep}`;
-        mensagem += `\nRua: ${rua}, Nº ${numero}`;
-        if (complemento) mensagem += `\nComplemento: ${complemento}`;
-        mensagem += `\n\n📞 *Fornecedor:* Katarina Rayssa`;
-        mensagem += `\n📱 *WhatsApp:* +55 81 97305-3907`;
+
+        // Verificar mínimo de 10 para encomendas (apenas alerta, mas não impede)
+        let encomendaWarning = '';
+        encomendaCheckboxes.forEach((cb, index) => {
+            const qty = parseInt(qtyInputs[index].value) || 0;
+            if (qty > 0 && qty < 10) {
+                encomendaWarning += `⚠️ "${cb.value}" tem ${qty} unidades (mínimo 10).\n`;
+            }
+        });
+
+        // --- DADOS CLIENTE ---
+        const nome = form.querySelector('input[name="nome"]').value.trim() || 'Não informado';
+        const telefone = form.querySelector('input[name="telefone"]').value.trim() || 'Não informado';
+        const bairro = form.querySelector('input[name="bairro"]').value.trim() || 'Não informado';
+        const rua = form.querySelector('input[name="rua"]').value.trim() || 'Não informado';
+        const cep = form.querySelector('input[name="cep"]').value.trim() || 'Não informado';
+        const cidade = form.querySelector('input[name="cidade"]').value.trim() || 'Não informado';
+
+        // --- PAGAMENTO ---
+        const pagamento = form.querySelector('input[name="pagamento"]:checked');
+        const formaPag = pagamento ? pagamento.value : 'Não selecionado';
+
+        // --- ENTREGA FORA ---
+        const entregaFora = form.querySelector('input[name="entrega_fora"]').checked ? 'Sim (taxa adicional a ser calculada)' : 'Não';
+
+        // --- CALCULAR TOTAL (parques + comidas + encomendas) ---
+        let totalParques = 0;
+        document.querySelectorAll('input[name="parque"]:checked').forEach(cb => {
+            totalParques += parseFloat(cb.getAttribute('data-preco'));
+        });
+        let totalComidas = 0;
+        document.querySelectorAll('input[name="comida"]:checked').forEach(cb => {
+            totalComidas += parseFloat(cb.getAttribute('data-preco'));
+        });
+        // totalEncomendas já calculado
+
+        const totalGeral = totalParques + totalComidas + totalEncomendas;
+
+        // --- MONTAR MENSAGEM ---
+        let mensagem = '🍭 *NOVO PEDIDO - COTON CANDY* 🍭\n\n';
+        mensagem += '📍 *PARQUES:*\n';
+        if (parques.length) mensagem += parques.map(p => `  • ${p}`).join('\n') + '\n';
+        else mensagem += '  • Nenhum parque selecionado\n';
+
+        mensagem += '\n🍿 *COMIDAS:*\n';
+        if (comidas.length) mensagem += comidas.map(c => `  • ${c}`).join('\n') + '\n';
+        else mensagem += '  • Nenhuma comida selecionada\n';
+
+        mensagem += '\n🧁 *ENCOMENDAS:*\n';
+        if (encomendas.length) mensagem += encomendas.map(e => `  • ${e}`).join('\n') + '\n';
+        else mensagem += '  • Nenhuma encomenda\n';
+
+        mensagem += `\n💵 *TOTAL DO PEDIDO: R$ ${totalGeral.toFixed(2)}*\n`;
+        mensagem += `   (Parques: R$ ${totalParques.toFixed(2)} | Comidas: R$ ${totalComidas.toFixed(2)} | Encomendas: R$ ${totalEncomendas.toFixed(2)})\n`;
+
+        mensagem += '\n📋 *DADOS DO CLIENTE:*\n';
+        mensagem += `  Nome: ${nome}\n`;
+        mensagem += `  Telefone: ${telefone}\n`;
+        mensagem += `  Bairro: ${bairro}\n`;
+        mensagem += `  Rua/Av: ${rua}\n`;
+        mensagem += `  CEP: ${cep}\n`;
+        mensagem += `  Cidade: ${cidade}\n`;
+
+        mensagem += `\n💳 *Pagamento:* ${formaPag}\n`;
+        mensagem += `🚚 *Entrega fora (outra cidade/sítio):* ${entregaFora}\n`;
+
+        if (encomendaWarning) {
+            mensagem += `\n⚠️ *ATENÇÃO ENCOMENDAS:*\n${encomendaWarning}`;
+        }
+
+        mensagem += '\n---\n';
+        mensagem += 'Fornecedor: Katarina Rayssa & Wellington Luiz\n';
+        mensagem += '📞 Contato: +55 81 97305-3907';
 
         // Codificar para URL
         const mensagemEncoded = encodeURIComponent(mensagem);
-        const numero = '5581973053907';
-        const url = `https://api.whatsapp.com/send?phone=${numero}&text=${mensagemEncoded}`;
+        const numero = '5581973053907'; // sem o '+'
+        const url = `https://wa.me/${numero}?text=${mensagemEncoded}`;
 
-        // Redirecionar
+        // Abrir WhatsApp
         window.open(url, '_blank');
-      }
+    });
+</script>
 
-      // Evento do botão finalizar
-      finalizarBtn.addEventListener('click', finalizarCompra);
-
-      // Atualiza total inicial
-      calcularTotal();
-
-      // Estilizar inputs de entrega quando perderem foco
-      document.querySelectorAll('#entregas input[type="number"]').forEach(input => {
-        input.addEventListener('blur', function() {
-          const qtd = parseInt(this.value) || 0;
-          const minimo = parseInt(this.dataset.minimo) || 0;
-          if (qtd > 0 && qtd < minimo) {
-            this.style.borderColor = '#ff0000';
-            this.style.backgroundColor = '#ffe0e0';
-          } else {
-            this.style.borderColor = '#b3d9ff';
-            this.style.backgroundColor = 'white';
-          }
-        });
-      });
-
-    })();
-  </script>
 </body>
 </html>
